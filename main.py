@@ -22,6 +22,8 @@ def main() -> None:
     assert "\n" not in LINE, "line must not contain a newline"
     assert len(LINE.split()) <= 25, "over the 25-word cap"
     assert LINE.rstrip()[-1] in "\u2605\u2606", "must close with a star rating"
+    assert LINE.endswith("\u2605\u2605\u2605\u2606\u2606"), "rating must be three of five stars"
+    assert LINE == LINE.strip(), "no leading/trailing whitespace"
 
     # MAKEFUN_OUTPUT_DIR lets local runs redirect away from /output.
     output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
